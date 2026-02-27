@@ -14,7 +14,11 @@ export async function GET() {
 
     const supabase = createClient(url, anon);
 
-    const { data, error } = await supabase.from("test").select("*").limit(1);
+    const { data, error } = await supabase
+  .from("posts")
+  .select("*")
+  .order("created_at", { ascending: false })
+  .limit(20);
 
     return new Response(
       JSON.stringify({ ok: !error, data, error }),
